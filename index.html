@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Husor &amp; Fifi</title>
+
+  <!-- Google Fonts (sesuai tipografi referensi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allison&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inria+Serif:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link href="https://fonts.cdnfonts.com/css/photograph-signature" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- =========================================================
+       AUDIO LATAR
+       Ganti atribut src dengan path lagu lokal (misal: "assets/lagu.mp3")
+       atau URL audio .mp3 saat file lagu sudah siap.
+       ========================================================= -->
+  <audio
+    id="bg-music"
+    loop
+    preload="auto"
+    src="assets/songs/Whitney Houston - I Will Always Love You.mp3"
+  ></audio>
+
+  <!-- =========================================================
+       1. COVER / OPENING OVERLAY
+       ========================================================= -->
+  <section id="cover" class="cover-overlay" aria-label="Sampul Undangan">
+    <div class="cover-bg">
+      <img src="assets/prewed/fix/13.webp" alt="Husor &amp; Fifi" class="cover-bg-img" />
+    </div>
+    <div class="cover-gradient"></div>
+
+    <!-- Aksen Ringan SVG Arch & Bunga Sudut -->
+    <div class="cover-accents" aria-hidden="true">
+      <svg class="cover-arch-svg" viewBox="0 0 480 840" preserveAspectRatio="none">
+        <path
+          d="M22 818 V220 C22 95 118 24 240 24 C362 24 458 95 458 220 V818 Z"
+          fill="none"
+          stroke="rgba(255, 248, 232, 0.42)"
+          stroke-width="1.2"
+        />
+      </svg>
+      <img src="assets/flower2.webp" alt="" class="cover-flower cover-fl-bl" />
+      <img src="assets/flower6.webp" alt="" class="cover-flower cover-fl-br" />
+    </div>
+
+    <div class="petals-layer" aria-hidden="true"></div>
+
+    <div class="cover-content">
+      <p class="cover-subtitle">THE WEDDING OF</p>
+      <h1 class="cover-title">Husor &amp; Fifi</h1>
+
+      <div class="cover-guest">
+        <p class="guest-label">Kepada Yth Bapak/Ibu/Saudara/i</p>
+        <p id="guest-name" class="guest-name">Nama Tamu</p>
+      </div>
+
+      <button id="open-invitation-btn" class="btn-open" type="button">
+        <svg class="icon-envelope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 7l9 6 9-6" />
+        </svg>
+        <span>Buka Undangan</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN INVITATION CONTAINER (Mobile-First Single Column)
+       ========================================================= -->
+  <main class="invitation-shell">
+
+    <!-- 2. HERO BANNER (#top) -->
+    <header id="top" class="section hero-section has-parallax">
+      <div class="parallax-bg hero-parallax-bg" data-speed="0.22" aria-hidden="true">
+        <div class="hero-art-stage">
+          <img src="assets/cloud1.webp" alt="" class="hero-cloud" />
+          <img src="assets/mount2.webp" alt="" class="hero-mount hero-mount-range" />
+        </div>
+      </div>
+      <img src="assets/tree1.webp" alt="" class="hero-tree" aria-hidden="true" />
+      <div class="petals-layer hero-petals" aria-hidden="true"></div>
+
+      <div class="hero-oval-frame reveal">
+        <p class="hero-eyebrow">THE WEDDING OF</p>
+        <h2 class="hero-names">
+          <span>Husor</span>
+          <span class="hero-amp">&amp;</span>
+          <span>Fifi</span>
+        </h2>
+        <p class="hero-date">RABU, 30 DESEMBER 2026</p>
+
+        <a href="#quote" class="hero-scroll-down" aria-label="Gulir ke bawah">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Rangkaian Bunga Watercolor Real (assets/flower1..6.webp) -->
+      <div class="hero-florals" aria-hidden="true">
+        <img src="assets/flower2.webp" alt="" class="hf hf-left-mid" />
+        <img src="assets/flower6.webp" alt="" class="hf hf-right-mid" />
+        <img src="assets/flower5.webp" alt="" class="hf hf-left-low" />
+        <img src="assets/flower5.webp" alt="" class="hf hf-right-low" />
+        <img src="assets/flower3.webp" alt="" class="hf hf-bottom-left" />
+        <img src="assets/flower3.webp" alt="" class="hf hf-bottom-right" />
+        <img src="assets/flower1.webp" alt="" class="hf hf-bottom-mid-l" />
+        <img src="assets/flower1.webp" alt="" class="hf hf-bottom-mid-r" />
+        <img src="assets/flower1.webp" alt="" class="hf hf-bottom-center" />
+        <img src="assets/flower4.webp" alt="" class="hf hf-bottom-front-l" />
+        <img src="assets/flower4.webp" alt="" class="hf hf-bottom-front-r" />
+      </div>
+    </header>
+
+    <!-- 3. MONOGRAM & SCRIPTURE QUOTE -->
+    <section id="quote" class="section quote-section gold-textured has-parallax">
+      <div class="parallax-bg quote-etching-bg" data-speed="0.18" aria-hidden="true">
+        <svg class="etching-watermark" viewBox="0 0 480 420" preserveAspectRatio="xMidYMid slice">
+          <g stroke="#ffffff" stroke-opacity="0.14" fill="none" stroke-width="1">
+            <path d="M40 360 V160 C40 60 130 22 240 22 C350 22 440 60 440 160 V360" />
+            <path d="M62 350 V165 C62 80 142 44 240 44 C338 44 418 80 418 165 V350" stroke-dasharray="3 5" />
+            <circle cx="240" cy="195" r="135" stroke-opacity="0.1" />
+            <path d="M0 295 Q120 255 240 290 T480 278" />
+          </g>
+        </svg>
+      </div>
+      <!-- Aksen Parallax Pemberian Cincin (Stage Aspect-Ratio Terkunci) -->
+      <div class="quote-hands" aria-hidden="true">
+        <div class="quote-hands-stage">
+          <img src="assets/hand3.webp" alt="" class="quote-hand quote-hand-top" />
+          <img src="assets/hand1.webp" alt="" class="quote-hand quote-hand-bottom" />
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="monogram" aria-hidden="true">
+          <span>H</span>
+          <span class="monogram-overlap">F</span>
+        </div>
+        <h3 class="script-heading signature-heading text-white">We Found Love</h3>
+        <blockquote class="quote-text">
+          “Sebab itu seorang laki-laki akan meninggalkan ayahnya dan ibunya dan bersatu dengan istrinya, sehingga keduanya menjadi satu daging.”
+        </blockquote>
+        <p class="quote-ref">(Kejadian 2:24)</p>
+        <blockquote class="quote-text quote-text-second">
+          “Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.”
+        </blockquote>
+        <p class="quote-ref">(Matius 19:6)</p>
+      </div>
+    </section>
+
+    <!-- 4. GROOM & BRIDE PROFILE (Arch Card + Parallax BG) -->
+    <section id="couple" class="section couple-section has-parallax">
+      <div class="parallax-bg couple-parallax-bg" data-speed="0.22" aria-hidden="true">
+        <svg class="etching-watermark" viewBox="0 0 480 960" preserveAspectRatio="xMidYMid slice">
+          <g stroke="#fff8e8" stroke-opacity="0.18" fill="none" stroke-width="1">
+            <path d="M18 960 V220 C18 75 115 18 240 18 C365 18 462 75 462 220 V960" />
+            <path d="M0 180 C120 110, 360 250, 480 170" stroke-opacity="0.14" />
+            <path d="M0 520 C160 440, 320 600, 480 510" stroke-opacity="0.12" />
+            <path d="M0 820 C140 750, 340 890, 480 810" stroke-opacity="0.14" />
+            <circle cx="64" cy="110" r="56" stroke-dasharray="3 5" stroke-opacity="0.14" />
+            <circle cx="416" cy="840" r="68" stroke-dasharray="3 5" stroke-opacity="0.14" />
+          </g>
+        </svg>
+      </div>
+      <!-- Aksen bunga sudut atas arch (siap diganti gambar floral-frame.png jika sudah tersedia) -->
+      <div class="arch-card reveal">
+        <h3 class="script-heading text-white">Groom &amp; Bride</h3>
+        <p class="couple-intro">
+          Dengan memohon rahmat dan berkat Tuhan Yang Maha Esa, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+        </p>
+
+        <!-- Groom -->
+        <article class="person-card reveal">
+          <div class="portrait-frame">
+            <img src="assets/prewed/husor.webp" alt="Husor Situmorang" loading="lazy" />
+          </div>
+          <h4 class="person-nick">Husor</h4>
+          <p class="person-fullname">Husor Situmorang, SP., MP</p>
+          <p class="person-parents">
+            Putra dari:<br />
+            Bapak Rasdin Situmorang &amp; Ibu Latinawati (+)
+          </p>
+        </article>
+
+        <div class="couple-and" aria-hidden="true">and</div>
+
+        <!-- Bride -->
+        <article class="person-card reveal">
+          <div class="portrait-frame">
+            <img src="assets/prewed/fifi.webp" alt="Fifi Yarni Harefa" loading="lazy" />
+          </div>
+          <h4 class="person-nick">Fifi</h4>
+          <p class="person-fullname">Fifi Yarni Harefa</p>
+          <p class="person-parents">
+            Putri dari:<br />
+            Bapak Yuniaro Harefa (+) &amp; Ibu Yuliana Nazara (+)
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. SAVE THE DATE & COUNTDOWN (Parallax BG: Church2 + Drifting Cloud) -->
+    <section id="save-the-date" class="section countdown-section has-parallax">
+      <div class="parallax-bg countdown-bg-scene" data-speed="0.22" aria-hidden="true">
+        <div class="std-art-stage">
+          <img src="assets/cloud1.webp" alt="" class="std-cloud" />
+          <img src="assets/church2.webp" alt="" class="std-church" />
+        </div>
+      </div>
+      <div class="countdown-overlay"></div>
+
+      <div class="countdown-content reveal">
+        <h3 class="script-heading text-white">Save the Date</h3>
+
+        <div id="countdown" class="countdown-grid" data-date="2026-12-30T15:00:00+08:00">
+          <div class="countdown-box">
+            <span id="cd-days" class="cd-num">00</span>
+            <span class="cd-label">Hari</span>
+          </div>
+          <div class="countdown-box">
+            <span id="cd-hours" class="cd-num">00</span>
+            <span class="cd-label">Jam</span>
+          </div>
+          <div class="countdown-box">
+            <span id="cd-minutes" class="cd-num">00</span>
+            <span class="cd-label">Menit</span>
+          </div>
+          <div class="countdown-box">
+            <span id="cd-seconds" class="cd-num">00</span>
+            <span class="cd-label">Detik</span>
+          </div>
+        </div>
+
+        <a
+          class="btn-save-date"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=The+Wedding+of+Husor+%26+Fifi&dates=20261230T070000Z/20261230T110000Z&details=Acara+Pemberkatan+Pernikahan+Husor+Situmorang+%26+Fifi+Yarni+Harefa&location=Gereja+GKII+Barong+Tongkok%2C+Jalan+DI.+Panjaitan+RT.XV%2C+Barong+Tongkok"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" />
+          </svg>
+          <span>SIMPAN TANGGAL</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. WEDDING EVENTS (Pemberkatan & Resepsi) -->
+    <section id="events" class="section events-section has-parallax">
+      <div class="parallax-bg events-parallax-bg" data-speed="0.2" aria-hidden="true">
+        <svg class="etching-watermark" viewBox="0 0 480 860" preserveAspectRatio="xMidYMid slice">
+          <g stroke="#fff8e8" stroke-opacity="0.14" fill="none" stroke-width="1">
+            <path d="M30 860 V140 C30 50 120 15 240 15 C360 15 450 50 450 140 V860" />
+            <line x1="0" y1="430" x2="480" y2="430" stroke-dasharray="4 6" />
+          </g>
+        </svg>
+      </div>
+      <!-- Card 1: Pemberkatan -->
+      <article class="event-card-outer ornamental-card reveal">
+        <img src="assets/flower6.webp" alt="" class="card-floral card-floral-tl" aria-hidden="true" />
+        <img src="assets/flower1.webp" alt="" class="card-floral card-floral-br" aria-hidden="true" />
+        <div class="event-card-inner">
+          <h3 class="script-heading text-gold">Pemberkatan</h3>
+          <p class="event-date">Rabu, 30 Desember 2026</p>
+          <p class="event-time">Pukul : 15.00 WITA - Selesai</p>
+
+          <div class="pin-divider" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+            </svg>
+            <span></span>
+          </div>
+
+          <p class="event-at">Bertempat Di</p>
+          <h4 class="event-venue">Gereja GKII Barong Tongkok</h4>
+          <p class="event-address">
+            Jalan DI. Panjaitan RT.XV, Barong Tongkok
+          </p>
+
+          <a
+            class="btn-maps"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://maps.google.com/?q=Gereja+GKII+Barong+Tongkok+Jalan+DI+Panjaitan"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+            </svg>
+            <span>GOOGLE MAPS</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2: Turut Mengundang -->
+      <article class="event-card-outer ornamental-card reveal">
+        <img src="assets/flower3.webp" alt="" class="card-floral card-floral-tl" aria-hidden="true" />
+        <img src="assets/flower2.webp" alt="" class="card-floral card-floral-br" aria-hidden="true" />
+        <div class="event-card-inner">
+          <h3 class="script-heading text-gold">Turut Mengundang</h3>
+
+          <div class="turut-group">
+            <h4 class="turut-subtitle">Keluarga Mempelai Pria</h4>
+            <ol class="turut-list">
+              <li>Ir. F. Setianus B., MP &amp; Ibu Lemiyana Kartini, S.Pd</li>
+              <li>Ojahan Situmorang, S.P</li>
+              <li>Daud P. Situmorang, S.H</li>
+              <li>Natalia Situmorang, S.Pd.Gr &amp; Stefanus Doni, S.H.</li>
+            </ol>
+          </div>
+
+          <div class="pin-divider" aria-hidden="true">
+            <span></span>
+            <span class="turut-flower-dot">❀</span>
+            <span></span>
+          </div>
+
+          <div class="turut-group">
+            <h4 class="turut-subtitle">Keluarga Mempelai Wanita</h4>
+            <ol class="turut-list">
+              <li>Pitarmawarni Harefa <span>(Kakak Pertama)</span></li>
+              <li>Yupiter Harefa, S.I.P &amp; Istri <span>(Abang Pertama)</span></li>
+              <li>Fariusu Harefa, S.M &amp; Istri <span>(Abang Kedua)</span></li>
+            </ol>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 7. WEDDING GALLERY (Scroll Down -> Slide Horizontal + Lightbox) -->
+    <section id="gallery" class="section gallery-section gallery-runway">
+      <div class="gallery-sticky">
+        <div class="gallery-bg-accent" aria-hidden="true">
+          <svg class="etching-watermark" viewBox="0 0 480 800" preserveAspectRatio="xMidYMid slice">
+            <g stroke="#fff8e8" stroke-opacity="0.14" fill="none" stroke-width="1">
+              <path d="M28 760 V210 C28 80 122 26 240 26 C358 26 452 80 452 210 V760" />
+              <circle cx="240" cy="400" r="190" stroke-dasharray="3 6" stroke-opacity="0.12" />
+              <path d="M0 160 C130 110, 350 210, 480 150" stroke-opacity="0.1" />
+              <path d="M0 660 C150 610, 330 710, 480 650" stroke-opacity="0.1" />
+            </g>
+          </svg>
+        </div>
+        <div class="gallery-header reveal">
+          <div class="ornament-divider" aria-hidden="true">✦ &nbsp; ❀ &nbsp; ✦</div>
+          <h3 class="script-heading text-white">Wedding Gallery</h3>
+          <p class="section-sub-white">Gulir ke bawah untuk menelusuri momen bahagia kami</p>
+        </div>
+
+        <div class="gallery-viewport">
+          <div id="gallery-grid" class="gallery-track">
+            <button class="gallery-item" type="button" data-index="0" data-caption="Husor &amp; Fifi — 1">
+              <img src="assets/prewed/fix/1.webp" alt="Prewedding 1" loading="lazy" />
+            </button>
+            <button class="gallery-item" type="button" data-index="1" data-caption="Husor &amp; Fifi — 2">
+              <img src="assets/prewed/fix/2.webp" alt="Prewedding 2" loading="lazy" />
+            </button>
+            <button class="gallery-item" type="button" data-index="2" data-caption="Husor &amp; Fifi — 3">
+              <img src="assets/prewed/fix/3.webp" alt="Prewedding 3" loading="lazy" />
+            </button>
+            <button class="gallery-item" type="button" data-index="3" data-caption="Husor &amp; Fifi — 4">
+              <img src="assets/prewed/fix/4.webp" alt="Prewedding 4" loading="lazy" />
+            </button>
+            <button class="gallery-item" type="button" data-index="4" data-caption="Husor &amp; Fifi — 5">
+              <img src="assets/prewed/fix/5.webp" alt="Prewedding 5" loading="lazy" />
+            </button>
+            <button class="gallery-item" type="button" data-index="5" data-caption="Husor &amp; Fifi — 6">
+              <img src="assets/prewed/fix/6.webp" alt="Prewedding 6" loading="lazy" />
+            </button>
+            <button class="gallery-item" type="button" data-index="6" data-caption="Husor &amp; Fifi — 7">
+              <img src="assets/prewed/fix/7.webp" alt="Prewedding 7" loading="lazy" />
+            </button>
+            <button class="gallery-item" type="button" data-index="7" data-caption="Husor &amp; Fifi — 8">
+              <img src="assets/prewed/fix/8.webp" alt="Prewedding 8" loading="lazy" />
+            </button>
+            <button class="gallery-item" type="button" data-index="8" data-caption="Husor &amp; Fifi — 9">
+              <img src="assets/prewed/fix/9.webp" alt="Prewedding 9" loading="lazy" />
+            </button>
+            <button class="gallery-item" type="button" data-index="9" data-caption="Husor &amp; Fifi — 10">
+              <img src="assets/prewed/fix/10.webp" alt="Prewedding 10" loading="lazy" />
+            </button>
+            <button class="gallery-item" type="button" data-index="10" data-caption="Husor &amp; Fifi — 11">
+              <img src="assets/prewed/fix/11.webp" alt="Prewedding 11" loading="lazy" />
+            </button>
+            <button class="gallery-item" type="button" data-index="11" data-caption="Husor &amp; Fifi — 12">
+              <img src="assets/prewed/fix/12.webp" alt="Prewedding 12" loading="lazy" />
+            </button>
+            <button class="gallery-item" type="button" data-index="12" data-caption="Husor &amp; Fifi — 13">
+              <img src="assets/prewed/fix/13.webp" alt="Prewedding 13" loading="lazy" />
+            </button>
+            <button class="gallery-item" type="button" data-index="13" data-caption="Husor &amp; Fifi — 14">
+              <img src="assets/prewed/fix/14.webp" alt="Prewedding 14" loading="lazy" />
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-progress" aria-hidden="true">
+          <span id="gallery-progress-bar" class="gallery-progress-bar"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. WEDDING GIFT -->
+    <section id="gift" class="section gift-section has-parallax">
+      <div class="parallax-bg gift-parallax-bg" data-speed="0.18" aria-hidden="true">
+        <img src="assets/flower4.webp" alt="" class="gift-bg-asset gift-bg-fl-l" />
+        <img src="assets/flower1.webp" alt="" class="gift-bg-asset gift-bg-fl-r" />
+        <svg class="etching-watermark" viewBox="0 0 480 640" preserveAspectRatio="xMidYMid slice">
+          <g stroke="#fff8e8" stroke-opacity="0.14" fill="none" stroke-width="1">
+            <path d="M36 640 V210 C36 85 128 32 240 32 C352 32 444 85 444 210 V640" />
+            <circle cx="240" cy="310" r="155" stroke-dasharray="3 5" stroke-opacity="0.12" />
+          </g>
+        </svg>
+      </div>
+      <div class="reveal">
+        <div class="ornament-divider" aria-hidden="true">✦ &nbsp; ❀ &nbsp; ✦</div>
+        <h3 class="script-heading text-white">Wedding Gift</h3>
+        <p class="gift-intro">
+          Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.
+        </p>
+
+        <div id="gift-drawer" class="gift-drawer">
+          <div class="gift-carousel">
+            <!-- Card 1 -->
+            <div class="bank-card">
+              <div class="bank-card-top">
+                <svg class="emv-chip" viewBox="0 0 48 36" aria-hidden="true">
+                  <rect x="1" y="1" width="46" height="34" rx="6" fill="#E5C47C" stroke="#B68D40" stroke-width="1.5" />
+                  <path d="M16 1v34M32 1v34M1 12h15M32 12h15M1 24h15M32 24h15" stroke="#B68D40" stroke-width="1.2" />
+                </svg>
+                <span class="bank-name">Bank Mandiri</span>
+              </div>
+
+              <div class="bank-card-body">
+                <p class="bank-label">Atas Nama</p>
+                <p class="bank-holder">HUSOR SITUMORANG</p>
+                <p class="bank-label">No. Rekening</p>
+                <p class="bank-number">1480010813692</p>
+              </div>
+
+              <button class="btn-copy-rek" type="button" data-copy="1480010813692">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Salin No. Rek</span>
+              </button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bank-card">
+              <div class="bank-card-top">
+                <svg class="emv-chip" viewBox="0 0 48 36" aria-hidden="true">
+                  <rect x="1" y="1" width="46" height="34" rx="6" fill="#E5C47C" stroke="#B68D40" stroke-width="1.5" />
+                  <path d="M16 1v34M32 1v34M1 12h15M32 12h15M1 24h15M32 24h15" stroke="#B68D40" stroke-width="1.2" />
+                </svg>
+                <span class="bank-name">SeaBank</span>
+              </div>
+
+              <div class="bank-card-body">
+                <p class="bank-label">Atas Nama</p>
+                <p class="bank-holder">FIFI YARNI HAREFA</p>
+                <p class="bank-label">No. Rekening</p>
+                <p class="bank-number">901316480754</p>
+              </div>
+
+              <button class="btn-copy-rek" type="button" data-copy="901316480754">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Salin No. Rek</span>
+              </button>
+            </div>
+          </div>
+          <p class="gift-swipe-hint">Geser ke samping untuk melihat rekening lainnya &rarr;</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP & WEDDING WISH (Dummy / localStorage) -->
+    <section id="rsvp" class="section rsvp-section has-parallax">
+      <div class="parallax-bg events-parallax-bg" data-speed="0.18" aria-hidden="true"></div>
+      <div class="rsvp-card-outer ornamental-card reveal">
+        <img src="assets/flower1.webp" alt="" class="card-floral card-floral-tl" aria-hidden="true" />
+        <img src="assets/flower3.webp" alt="" class="card-floral card-floral-br" aria-hidden="true" />
+        <div class="rsvp-card-inner">
+          <h3 class="rsvp-heading">RSVP &amp; Wedding Wish</h3>
+          <p class="rsvp-intro">
+            Kirimkan doa dan ucapan terbaik Anda serta konfirmasi kehadiran untuk hari bahagia kami.
+          </p>
+
+          <form id="rsvp-form" class="rsvp-form" novalidate>
+            <div class="form-group">
+              <div class="label-row">
+                <label for="rsvp-name">Nama Lengkap <span class="req">*</span></label>
+                <span id="name-counter" class="char-counter">0/100</span>
+              </div>
+              <input
+                id="rsvp-name"
+                name="name"
+                type="text"
+                maxlength="100"
+                placeholder="Masukkan nama Anda"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-status">Status Kehadiran</label>
+              <select id="rsvp-status" name="status" required>
+                <option value="">Pilih status kehadiran</option>
+                <option value="Hadir">Hadir</option>
+                <option value="Tidak Hadir">Tidak Hadir</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="rsvp-message">Ucapan/Pesan <span class="req">*</span></label>
+                <span id="msg-counter" class="char-counter">0/500</span>
+              </div>
+              <textarea
+                id="rsvp-message"
+                name="message"
+                rows="3"
+                maxlength="500"
+                placeholder="Tulis ucapan atau pesan Anda..."
+                required
+              ></textarea>
+            </div>
+
+            <button class="btn-submit-rsvp" type="submit">Kirim Ucapan</button>
+          </form>
+
+          <div class="wishes-divider"></div>
+
+          <div id="wishes-list" class="wishes-list" aria-live="polite"></div>
+
+          <button id="load-more-btn" class="btn-load-more" type="button" hidden>
+            Load More
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CLOSING & FOOTER (Video Loop Muted) -->
+    <footer class="section closing-section has-parallax">
+      <div class="parallax-bg closing-video-wrap" data-speed="0.18" aria-hidden="true">
+        <video
+          class="closing-bg-video"
+          src="assets/prewed/WhatsApp Video 2026-12-23 at 11.05.38.mp4"
+          autoplay
+          loop
+          muted
+          playsinline
+        ></video>
+      </div>
+      <div class="closing-gradient"></div>
+
+      <div class="closing-content reveal">
+        <p class="closing-lead">
+          Kami Yang Berbahagia,<br />
+          Keluarga Besar Kedua Mempelai,
+        </p>
+        <h3 class="closing-names">Husor &amp; Fifi</h3>
+      </div>
+
+      <div class="footer-credit">
+        <p>
+          Made with love by
+          <a href="https://brayenluhat.netlify.app" target="_blank" rel="noopener noreferrer">Tim PPTL</a>
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       FLOATING CONTROLS (Scroll-to-top & Music Disc)
+       ========================================================= -->
+  <div id="floating-controls" class="floating-controls" hidden>
+    <a href="#top" class="fab-btn" aria-label="Kembali ke atas" title="Ke atas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </a>
+
+    <button id="music-toggle-btn" class="fab-btn music-btn" type="button" aria-label="Putar/Jeda Musik" title="Musik">
+      <svg class="disc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="2.5" />
+        <path d="M12 3v3M12 18v3" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL (Galeri)
+       ========================================================= -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
+    <div class="lightbox-top">
+      <span id="lightbox-counter" class="lightbox-counter">1 / 9</span>
+      <button id="lightbox-close" class="lightbox-icon-btn" type="button" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button id="lightbox-prev" class="lightbox-nav" type="button" aria-label="Sebelumnya">&#10094;</button>
+      <div id="lightbox-preview" class="lightbox-preview">
+        <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      </div>
+      <button id="lightbox-next" class="lightbox-nav" type="button" aria-label="Berikutnya">&#10095;</button>
+    </div>
+
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

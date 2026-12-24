@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distribusi Undangan WA — Husor &amp; Fifi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --gold: #9b8259;
+      --gold-dark: #826840;
+      --bg: #f5f1e9;
+      --card: #ffffff;
+      --text: #2e2a25;
+      --muted: #6f675d;
+      --border: #e3dacb;
+      --wa: #25d366;
+      --wa-dark: #1da851;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Poppins", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 1.25rem 1rem 3rem;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 0.75rem 0 0.25rem;
+    }
+
+    header h1 {
+      font-family: "Inria Serif", Georgia, serif;
+      font-size: 1.8rem;
+      color: var(--gold-dark);
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text);
+      background: #fdfcfa;
+      outline: none;
+    }
+
+    input:focus, textarea:focus { border-color: var(--gold); background: #fff; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    @media (max-width: 480px) {
+      .row { grid-template-columns: 1fr; }
+    }
+
+    .hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--gold-dark); color: #fff; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: #fbeaea; color: #b93838; }
+    .btn-sm { padding: 0.4rem 0.7rem; font-size: 0.75rem; }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .stats {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .guest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .guest-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      background: #fdfcfa;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .guest-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .guest-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .guest-phone {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-sent { background: #e6f4ea; color: #1e7e34; }
+    .badge-pending { background: #fff3cd; color: #856404; }
+
+    .guest-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 16px);
+      background: #222;
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Distribusi Undangan WA</h1>
+      <p>The Wedding of Husor &amp; Fifi · Sinkron Google Sheets</p>
+    </header>
+
+    <!-- 1. Pengaturan URL & Template Pesan -->
+    <section class="card">
+      <h2>
+        <span>Template Pesan WhatsApp</span>
+        <button id="reset-tpl-btn" class="btn btn-outline btn-sm" type="button">Reset Default</button>
+      </h2>
+
+      <div style="margin-bottom: 0.75rem;">
+        <label for="base-url">URL Undangan Utama</label>
+        <input id="base-url" type="url" placeholder="https://domain-kamu.netlify.app/" />
+      </div>
+
+      <div>
+        <label for="wa-template">Isi Pesan (gunakan <code>{nama}</code> dan <code>{link}</code>)</label>
+        <textarea id="wa-template" rows="7"></textarea>
+        <p class="hint">Perubahan template otomatis tersimpan di browser ini.</p>
+      </div>
+    </section>
+
+    <!-- 2. Form Tambah Tamu -->
+    <section class="card">
+      <h2>Tambah Tamu ke Daftar Undangan</h2>
+      <form id="guest-form">
+        <div class="row">
+          <div>
+            <label for="g-name">Nama Tamu *</label>
+            <input id="g-name" type="text" placeholder="Contoh: Bapak Budi Santoso" required />
+          </div>
+          <div>
+            <label for="g-phone">No. WhatsApp (opsional)</label>
+            <input id="g-phone" type="tel" placeholder="081234567890" />
+          </div>
+        </div>
+        <button id="add-guest-btn" class="btn btn-primary" type="submit">+ Tambah Tamu</button>
+      </form>
+    </section>
+
+    <!-- 3. Daftar Tamu -->
+    <section class="card">
+      <div class="toolbar">
+        <h2 style="margin-bottom:0;">Daftar Tamu</h2>
+        <span id="guest-stats" class="stats">Memuat...</span>
+      </div>
+      <div id="guest-list" class="guest-list"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (() => {
+      'use strict'
+
+      const APPS_SCRIPT_URL =
+        'https://script.google.com/macros/s/AKfycbxCCtgHiQy8vLEYDn5Z_t5CZECp1GxwJP1HOgyJDGT8mxw-9UAcXdyIPsblZi1DXWpmIA/exec'
+      const TPL_KEY = 'husorweds_wa_template_v1'
+      const URL_KEY = 'husorweds_base_url_v1'
+
+      const DEFAULT_TEMPLATE = `Shalom / Salam Sejahtera,
+
+Kepada Yth. Bapak/Ibu/Saudara/i:
+*{nama}*
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara Pemberkatan Pernikahan kami:
+
+*Husor Situmorang, SP., MP & Fifi Yarni Harefa*
+Rabu, 30 Desember 2026 · Pukul 15.00 WITA - Selesai
+Gereja GKII Barong Tongkok
+
+Informasi lengkap dapat dilihat pada tautan berikut:
+{link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Terima kasih. Tuhan memberkati.`
+
+      const baseUrlInput = document.getElementById('base-url')
+      const tplInput = document.getElementById('wa-template')
+      const resetTplBtn = document.getElementById('reset-tpl-btn')
+      const guestForm = document.getElementById('guest-form')
+      const gNameInput = document.getElementById('g-name')
+      const gPhoneInput = document.getElementById('g-phone')
+      const addGuestBtn = document.getElementById('add-guest-btn')
+      const guestListEl = document.getElementById('guest-list')
+      const guestStatsEl = document.getElementById('guest-stats')
+      const toastEl = document.getElementById('toast')
+
+      let guests = []
+      let toastTimer = null
+
+      function showToast(msg) {
+        toastEl.textContent = msg
+        toastEl.classList.add('show')
+        clearTimeout(toastTimer)
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400)
+      }
+
+      // Init URL & Template
+      const defaultOriginUrl =
+        window.location.origin +
+        window.location.pathname.replace(/share\.html$/i, '')
+      baseUrlInput.value = localStorage.getItem(URL_KEY) || defaultOriginUrl
+      tplInput.value = localStorage.getItem(TPL_KEY) || DEFAULT_TEMPLATE
+
+      baseUrlInput.addEventListener('input', () => {
+        localStorage.setItem(URL_KEY, baseUrlInput.value.trim())
+      })
+      tplInput.addEventListener('input', () => {
+        localStorage.setItem(TPL_KEY, tplInput.value)
+      })
+      resetTplBtn.addEventListener('click', () => {
+        tplInput.value = DEFAULT_TEMPLATE
+        localStorage.setItem(TPL_KEY, DEFAULT_TEMPLATE)
+        showToast('Template dikembalikan ke default')
+      })
+
+      function normalizePhone(raw) {
+        let digits = String(raw || '').replace(/\D/g, '')
+        if (digits.startsWith('0')) digits = '62' + digits.slice(1)
+        return digits
+      }
+
+      function buildInviteLink(name) {
+        const base = (baseUrlInput.value.trim() || defaultOriginUrl).replace(
+          /\?.*$/,
+          ''
+        )
+        return `${base}?to=${encodeURIComponent(name)}`
+      }
+
+      function buildMessage(name) {
+        const link = buildInviteLink(name)
+        return tplInput.value
+          .replace(/\{nama\}/gi, name)
+          .replace(/\{link\}/gi, link)
+      }
+
+      async function copyText(text, label) {
+        try {
+          await navigator.clipboard.writeText(text)
+          showToast(label)
+        } catch {
+          const t = document.createElement('textarea')
+          t.value = text
+          document.body.appendChild(t)
+          t.select()
+          document.execCommand('copy')
+          document.body.removeChild(t)
+          showToast(label)
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+      }
+
+      function renderGuests() {
+        const sentCount = guests.filter((g) => g.sent).length
+        guestStatsEl.textContent = `Total: ${guests.length} · Terkirim: ${sentCount}`
+
+        if (guests.length === 0) {
+          guestListEl.innerHTML =
+            '<p class="hint" style="text-align:center;">Belum ada tamu di Daftar_Tamu.</p>'
+          return
+        }
+
+        guestListEl.innerHTML = ''
+        guests.forEach((g) => {
+          const item = document.createElement('div')
+          item.className = 'guest-item'
+          item.innerHTML = `
+            <div class="guest-top">
+              <div>
+                <div class="guest-name">${escapeHtml(g.name)}</div>
+                ${g.phone ? `<div class="guest-phone">${escapeHtml(g.phone)}</div>` : ''}
+              </div>
+              <span class="badge ${g.sent ? 'badge-sent' : 'badge-pending'}">
+                ${g.sent ? 'Terkirim' : 'Belum'}
+              </span>
+            </div>
+            <div class="guest-actions">
+              <button class="btn btn-wa btn-sm" data-act="wa">Kirim WA</button>
+              <button class="btn btn-outline btn-sm" data-act="copy-msg">Salin Pesan</button>
+              <button class="btn btn-outline btn-sm" data-act="copy-link">Salin Link</button>
+              <button class="btn btn-danger btn-sm" data-act="del">Hapus</button>
+            </div>
+          `
+
+          item.querySelector('[data-act="wa"]').addEventListener('click', () => {
+            const msg = buildMessage(g.name)
+            const phone = normalizePhone(g.phone)
+            const waUrl = phone
+              ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+              : `https://wa.me/?text=${encodeURIComponent(msg)}`
+            window.open(waUrl, '_blank', 'noopener')
+            if (!g.sent) markGuestSent(g.id)
+          })
+
+          item.querySelector('[data-act="copy-msg"]').addEventListener('click', () => {
+            copyText(buildMessage(g.name), 'Pesan undangan disalin!')
+          })
+
+          item.querySelector('[data-act="copy-link"]').addEventListener('click', () => {
+            copyText(buildInviteLink(g.name), 'Link personal disalin!')
+          })
+
+          item.querySelector('[data-act="del"]').addEventListener('click', () => {
+            deleteGuest(g.id)
+          })
+
+          guestListEl.appendChild(item)
+        })
+      }
+
+      async function fetchGuests() {
+        try {
+          const res = await fetch(`${APPS_SCRIPT_URL}?action=guests`)
+          const json = await res.json()
+          if (json && json.ok && Array.isArray(json.data)) {
+            guests = json.data
+            renderGuests()
+          }
+        } catch {
+          guestStatsEl.textContent = 'Gagal memuat data'
+        }
+      }
+
+      async function markGuestSent(id) {
+        const target = guests.find((g) => g.id === id)
+        if (target) {
+          target.sent = true
+          renderGuests()
+        }
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'mark_sent', id })
+          })
+        } catch {
+          // Abaikan jika offline
+        }
+      }
+
+      async function deleteGuest(id) {
+        guests = guests.filter((g) => g.id !== id)
+        renderGuests()
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'delete_guest', id })
+          })
+          showToast('Tamu dihapus')
+        } catch {
+          showToast('Gagal menghapus di server')
+        }
+      }
+
+      guestForm.addEventListener('submit', async (e) => {
+        e.preventDefault()
+        const name = gNameInput.value.trim()
+        const phone = normalizePhone(gPhoneInput.value.trim())
+        if (!name) return
+
+        addGuestBtn.disabled = true
+        addGuestBtn.textContent = 'Menyimpan...'
+        const id = String(Date.now())
+
+        try {
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'add_guest', id, name, phone })
+          })
+          const json = await res.json()
+          if (json && json.ok && json.item) {
+            guests.push(json.item)
+            renderGuests()
+            guestForm.reset()
+            showToast('Tamu ditambahkan ke Google Sheets!')
+          } else {
+            showToast('Gagal menambah tamu')
+          }
+        } catch {
+          showToast('Koneksi gagal, coba lagi')
+        } finally {
+          addGuestBtn.disabled = false
+          addGuestBtn.textContent = '+ Tambah Tamu'
+        }
+      })
+
+      fetchGuests()
+    })()
+  </script>
+</body>
+</html>
