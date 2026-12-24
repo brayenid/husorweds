@@ -324,9 +324,7 @@ Terima kasih. Tuhan memberkati.`
       }
 
       // Init URL & Template
-      const defaultOriginUrl =
-        window.location.origin +
-        window.location.pathname.replace(/share\.html$/i, '')
+      const defaultOriginUrl = 'https://husorfifiweds.netlify.app/'
       baseUrlInput.value = localStorage.getItem(URL_KEY) || defaultOriginUrl
       tplInput.value = localStorage.getItem(TPL_KEY) || DEFAULT_TEMPLATE
 
