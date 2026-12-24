@@ -241,6 +241,10 @@
       <div>
         <label for="wa-template">Isi Pesan (gunakan <code>{nama}</code> dan <code>{link}</code>)</label>
         <textarea id="wa-template" rows="7"></textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-top:0.6rem;">
+          <button id="copy-generic-btn" class="btn btn-primary btn-sm" type="button">Salin Pesan Umum (Tanpa Nama)</button>
+          <button id="copy-generic-link-btn" class="btn btn-outline btn-sm" type="button">Salin Link Umum</button>
+        </div>
         <p class="hint">Perubahan template otomatis tersimpan di browser ini.</p>
       </div>
     </section>
@@ -305,6 +309,8 @@ Terima kasih. Tuhan memberkati.`
       const baseUrlInput = document.getElementById('base-url')
       const tplInput = document.getElementById('wa-template')
       const resetTplBtn = document.getElementById('reset-tpl-btn')
+      const copyGenericBtn = document.getElementById('copy-generic-btn')
+      const copyGenericLinkBtn = document.getElementById('copy-generic-link-btn')
       const guestForm = document.getElementById('guest-form')
       const gNameInput = document.getElementById('g-name')
       const gPhoneInput = document.getElementById('g-phone')
@@ -353,6 +359,30 @@ Terima kasih. Tuhan memberkati.`
         )
         return `${base}?to=${encodeURIComponent(name)}`
       }
+
+      function buildGenericMessage() {
+        const base = (baseUrlInput.value.trim() || defaultOriginUrl).replace(
+          /\?.*$/,
+          ''
+        )
+        return tplInput.value
+          .replace(/^.*\{nama\}.*(\r?\n)?/gim, '')
+          .replace(/\{link\}/gi, base)
+          .replace(/\n{3,}/g, '\n\n')
+          .trim()
+      }
+
+      copyGenericBtn.addEventListener('click', () => {
+        copyText(buildGenericMessage(), 'Pesan umum (tanpa nama) disalin!')
+      })
+
+      copyGenericLinkBtn.addEventListener('click', () => {
+        const base = (baseUrlInput.value.trim() || defaultOriginUrl).replace(
+          /\?.*$/,
+          ''
+        )
+        copyText(base, 'Link undangan umum disalin!')
+      })
 
       function buildMessage(name) {
         const link = buildInviteLink(name)
